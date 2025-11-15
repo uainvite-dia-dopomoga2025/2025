@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Послуги сантехніка в Києві | Ремонт, монтаж, аварійний виїзд</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Професійні послуги сантехніка в Києві: ремонт та заміна сантехніки, усунення протікань, прочищення каналізації, монтаж труб, бойлерів та радіаторів. Виїзд по всьому Києву.">
+    <style>
+        :root {
+            --main-color: #1565c0;
+            --accent-color: #ffb300;
+            --bg-color: #f5f7fb;
+            --text-color: #222;
+            --muted-color: #666;
+            --radius: 12px;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(245, 247, 251, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #dde2ee;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--main-color);
+        }
+
+        .logo-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #64b5f6, #1565c0);
+            display: inline-block;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border-radius: 4px;
+            border: 2px solid rgba(255,255,255,0.9);
+            border-bottom-color: transparent;
+            border-right-color: transparent;
+            transform: rotate(45deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+
+        .nav-links a:hover {
+            background: #e0e7f5;
+        }
+
+        .hero {
+            padding: 40px 0 32px;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+            gap: 32px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #e3f2fd;
+            color: var(--main-color);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #42a5f5;
+        }
+
+        .hero h1 {
+            font-size: clamp(26px, 4vw, 34px);
+            margin: 0 0 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--muted-color);
+            margin-bottom: 18px;
+        }
+
+        .hero-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 18px;
+        }
+
+        .hero-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .hero-list li::before {
+            content: "✔";
+            color: var(--main-color);
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .btn-primary {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: none;
+            background: var(--main-color);
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+            background: #0d47a1;
+        }
+
+        .btn-outline {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid #cfd8e3;
+            background: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .hero-note {
+            font-size: 13px;
+            color: var(--muted-color);
+        }
+
+        .hero-img {
+            background: radial-gradient(circle at top, #bbdefb, #64b5f6, #1565c0);
+            border-radius: 24px;
+            min-height: 260px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-img::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.55) 0, transparent 58%),
+                    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.35) 0, transparent 60%);
+            opacity: 0.75;
+        }
+
+        .hero-card {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            right: 16px;
+            background: rgba(255,255,255,0.94);
+            border-radius: 16px;
+            padding: 12px 12px 10px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .hero-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #64b5f6, #1565c0);
+            border: 2px solid #fff;
+            position: relative;
+        }
+
+        .hero-avatar::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            background:
+                    linear-gradient(180deg, rgba(0,0,0,0.06), transparent),
+                    radial-gradient(circle at 30% 30%, #e3f2fd, transparent 60%);
+        }
+
+        .hero-card-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hero-card-text {
+            font-size: 12px;
+            color: var(--muted-color);
+        }
+
+        .hero-card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+            font-size: 11px;
+        }
+
+        .pill {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #e3f2fd;
+            color: var(--main-color);
+        }
+
+        section {
+            padding: 8px 0 24px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin: 0 0 14px;
+        }
+
+        .section-subtitle {
+            margin: 0 0 18px;
+            font-size: 14px;
+            color: var(--muted-color);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 14px 14px 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin: 0 0 6px;
+            font-size: 15px;
+        }
+
+        .card p {
+            margin: 0 0 10px;
+            font-size: 13px;
+            color: var(--muted-color);
+        }
+
+        .card ul {
+            margin: 0;
+            padding-left: 16px;
+            font-size: 13px;
+            color: var(--muted-color);
+        }
+
+        .price-tag {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 3px;
+            font-weight: 600;
+            color: var(--main-color);
+            font-size: 15px;
+        }
+
+        .price-note {
+            font-size: 11px;
+            color: var(--muted-color);
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 13px;
+        }
+
+        .benefit-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e3f2fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--main-color);
+            flex-shrink: 0;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            counter-reset: step;
+            font-size: 13px;
+        }
+
+        .step {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #e0e0e0;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+            gap: 18px;
+        }
+
+        form {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 14px 14px 16px;
+            box-shadow: var(--shadow);
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px 9px;
+            border-radius: 8px;
+            border: 1px solid #cfd8e3;
+            font-family: inherit;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .contact-info-box {
+            background: #e3f2fd;
+            border-radius: var(--radius);
+            padding: 14px 14px 16px;
+        }
+
+        .contact-row {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .contact-label {
+            font-weight: 600;
+        }
+
+        .faq-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .faq-item {
+            margin-bottom: 10px;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .faq-answer {
+            font-size: 13px;
+            color: var(--muted-color);
+        }
+
+        footer {
+            padding: 12px 0 16px;
+            font-size: 11px;
+            color: var(--muted-color);
+            text-align: center;
+        }
+
+        .small-muted {
+            font-size: 11px;
+            color: var(--muted-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-img {
+                order: -1;
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .benefits {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .grid-3, .benefits, .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 24px;
+            }
+
+            .hero-img {
+                min-height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav class="nav">
+            <a href="#top" class="logo">
+                <span class="logo-icon"></span>
+                <span>Сантехнік Київ</span>
+            </a>
+            <div class="nav-links">
+                <a href="#services">Послуги</a>
+                <a href="#prices">Ціни</a>
+                <a href="#how">Як це працює</a>
+                <a href="#contacts">Контакти</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main id="top">
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div>
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        Сантехнік у Києві • Можливий терміновий виїзд
+                    </div>
+                    <h1>Послуги сантехніка в Києві — ремонт, монтаж, аварійні роботи</h1>
+                    <p class="hero-subtitle">
+                        Допоможу швидко та акуратно вирішити будь-яку сантехнічну проблему: від протікання крана
+                        до заміни стояка та монтажу сантехніки в квартирі чи будинку.
+                    </p>
+                    <ul class="hero-list">
+                        <li>Терміновий виїзд по Києву</li>
+                        <li>Акуратний монтаж без «сюрпризів» після ремонту</li>
+                        <li>Попередній розрахунок вартості по телефону або за фото</li>
+                    </ul>
+                    <div class="hero-cta">
+                        <a href="#contacts">
+                            <button class="btn-primary">Викликати сантехніка</button>
+                        </a>
+                        <a href="#prices">
+                            <button class="btn-outline">Орієнтовні ціни на роботи</button>
+                        </a>
+                    </div>
+                    <div class="hero-note">
+                        Працюю без посередників • Готівка / переказ на картку
+                    </div>
+                </div>
+                <div class="hero-img" aria-hidden="true">
+                    <div class="hero-card">
+                        <div class="hero-avatar"></div>
+                        <div>
+                            <div class="hero-card-title">Приватний сантехнік у Києві</div>
+                            <div class="hero-card-text">
+                                Понад 7 років досвіду: квартири, приватні будинки, офіси, невеликі об'єкти.
+                            </div>
+                            <div class="hero-card-meta">
+                                <span class="pill">Охайний монтаж</span>
+                                <span class="pill">Сучасні матеріали</span>
+                                <span class="pill">Чесні ціни</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- hero-inner -->
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Основні сантехнічні послуги</h2>
+            <p class="section-subtitle">
+                Виїжджаю по всьому Києву. Працюю як з приватними замовниками, так і з невеликими офісами та закладами.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Ремонт та заміна сантехніки</h3>
+                    <p>
+                        Усуваю протікання, міняю змішувачі, сифони, гнучкі підводки, арматуру бачка та іншу сантехніку.
+                    </p>
+                    <ul>
+                        <li>Заміна змішувачів у ванній та на кухні</li>
+                        <li>Ремонт та заміна зливних бачків</li>
+                        <li>Усунення протікань та підтікання</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Монтаж ванн, умивальників, унітазів</h3>
+                    <p>
+                        Акуратний монтаж нової сантехніки з підключенням до водопроводу та каналізації.
+                    </p>
+                    <ul>
+                        <li>Установка унітазів (підлогових та підвісних)</li>
+                        <li>Монтаж раковин, тумб, кухонних мийок</li>
+                        <li>Підключення душових кабін, ванн, гідробоксів</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Прочищення каналізації</h3>
+                    <p>
+                        Прочищення засмічень в умивальниках, ваннах, душових, унітазах, стояках.
+                    </p>
+                    <ul>
+                        <li>Механічна та хімічна прочистка</li>
+                        <li>Усунення неприємного запаху</li>
+                        <li>Профілактична прочистка</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Монтаж труб і стояків</h3>
+                    <p>
+                        Заміна старих труб на нові, монтаж розводки холодної/гарячої води в квартирі чи будинку.
+                    </p>
+                    <ul>
+                        <li>Поліпропілен, металопластик, PEX</li>
+                        <li>Заміна стояків водопостачання</li>
+                        <li>Розводка труб «з нуля»</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Установка бойлерів і фільтрів</h3>
+                    <p>
+                        Монтаж та підключення електричних бойлерів, фільтрів грубої та тонкої очистки.
+                    </p>
+                    <ul>
+                        <li>Установка бойлерів «під ключ»</li>
+                        <li>Підключення фільтрів питної води</li>
+                        <li>Обслуговування та заміна магнієвого анода</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Опалення та радіатори</h3>
+                    <p>
+                        Підключення та заміна радіаторів, перенесення батарей, дрібні роботи по опаленню.
+                    </p>
+                    <ul>
+                        <li>Заміна старих радіаторів</li>
+                        <li>Монтаж кранів, терморегуляторів</li>
+                        <li>Спуск повітря, балансування</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="small-muted">
+                Якщо потрібна послуга, якої немає в списку — опишіть задачу у заявці, обговоримо по телефону.
+            </p>
+        </div>
+    </section>
+
+    <!-- PRICES & BENEFITS -->
+    <section id="prices">
+        <div class="container">
+            <h2 class="section-title">Орієнтовні ціни на сантехнічні роботи</h2>
+            <p class="section-subtitle">
+                Остаточна вартість залежить від складності робіт, стану комунікацій та віддаленості.
+                Точну ціну називаю після короткого опису або фото проблеми.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Дрібний ремонт сантехніки</h3>
+                    <p class="price-tag">
+                        від 400 <span>₴ / виїзд</span>
+                    </p>
+                    <p class="price-note">
+                        Заміна змішувача, сифона, підводки, незначний ремонт без складних робіт.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Установка унітаза, раковини, мийки</h3>
+                    <p class="price-tag">
+                        від 700 <span>₴ / одиниця</span>
+                    </p>
+                    <p class="price-note">
+                        Зняття старої сантехніки, монтаж нової, підключення до води та каналізації.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Прочистка каналізації</h3>
+                    <p class="price-tag">
+                        від 500 <span>₴ / точка</span>
+                    </p>
+                    <p class="price-note">
+                        Умивальник, ванна, душова, унітаз. Складні засмічення — за окремою домовленістю.
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="section-title" style="margin-top:22px;">Переваги роботи зі мною</h3>
+            <div class="benefits">
+                <div class="benefit-item">
+                    <div class="benefit-icon">⚡</div>
+                    <div>
+                        <strong>Швидкий виїзд</strong><br>
+                        По можливості приїжджаю в день звернення або домовляємось на найближчий зручний час.
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🛠</div>
+                    <div>
+                        <strong>Свій інструмент</strong><br>
+                            Використовую якісний професійний інструмент та перевірені матеріали.
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🧼</div>
+                    <div>
+                        <strong>Охайність та порядок</strong><br>
+                        Після завершення робіт робоче місце залишається чистим та акуратним.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+        <div class="container">
+            <h2 class="section-title">Як відбувається робота</h2>
+            <p class="section-subtitle">
+                Стараюсь зробити усе максимально просто та зрозуміло — без прихованих платежів і зайвих посередників.
+            </p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-title">Звернення</div>
+                    <div>
+                        Телефонуєте або пишете в месенджер, коротко описуєте проблему чи необхідні роботи.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-title">Оцінка</div>
+                    <div>
+                        Надсилаєте фото/відео або я ставлю уточнюючі запитання, називаю орієнтовну вартість.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-title">Домовленість</div>
+                    <div>
+                        Узгоджуємо час приїзду, перелік робіт, за потреби — купівлю матеріалів.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-title">Виїзд і ремонт</div>
+                    <div>
+                        Приїжджаю в домовлений час, виконую роботи, ви приймаєте результат та оплачуєте.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ & CONTACTS -->
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title">Контакти та виклик сантехніка</h2>
+            <p class="section-subtitle">
+                Залиште заявку через форму або напишіть у зручний вам месенджер. Часто можу відповісти навіть під час виїздів.
+            </p>
+
+            <div class="contacts-grid">
+                <form onsubmit="handleFormSubmit(event)">
+                    <label for="name">Ваше ім'я</label>
+                    <input type="text" id="name" name="name" placeholder="Наприклад, Ірина" required>
+
+                    <label for="phone">Телефон / месенджер</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+38 (0__) ___ __ __" required>
+
+                    <label for="area">Район Києва</label>
+                    <input type="text" id="area" name="area" placeholder="Наприклад, Троєщина, Нивki, Позняки тощо">
+
+                    <label for="message">Опишіть проблему або роботи</label>
+                    <textarea id="message" name="message" placeholder="Протікає кран, потрібно замінити унітаз, забилась каналізація..." required></textarea>
+
+                    <button type="submit" class="btn-primary">Надіслати заявку</button>
+                    <div class="small-muted" style="margin-top:6px;">
+                        Після надсилання заявки я зв'яжусь з вами, щоб уточнити деталі та домовитись про час виїзду.
+                    </div>
+                </form>
+
+                <div>
+                    <div class="contact-info-box">
+                        <div class="contact-row">
+                            <span class="contact-label">Телефон:</span><br>
+                            <a href="tel:+380000000000">+38 (000) 000 00 00</a>
+                        </div>
+                        <div class="contact-row">
+                            <span class="contact-label">Месенджери:</span><br>
+                            Viber / Telegram / WhatsApp
+                        </div>
+                        <div class="contact-row">
+                            <span class="contact-label">Місто:</span><br>
+                            Київ та найближчі передмістя
+                        </div>
+                        <div class="contact-row">
+                            <span class="contact-label">Графік роботи:</span><br>
+                            Пн–Нд, з 8:00 до 21:00 (за домовленістю)
+                        </div>
+                    </div>
+
+                    <h3 style="font-size:15px; margin:16px 0 8px;">Часті запитання</h3>
+                    <ul class="faq-list">
+                        <li class="faq-item">
+                            <div class="faq-question">Чи робите ви термінові виїзди?</div>
+                            <div class="faq-answer">
+                                Так, якщо є можливість по часу. Уточнюйте по телефону — скажу, наскільки швидко можу приїхати.
+                            </div>
+                        </li>
+                        <li class="faq-item">
+                            <div class="faq-question">Чи можете ви самостійно купити матеріали?</div>
+                            <div class="faq-answer">
+                                Так, можу закупити необхідні матеріали за домовленістю або підкажу, що саме потрібно купити.
+                            </div>
+                        </li>
+                        <li class="faq-item">
+                            <div class="faq-question">Чи даєте ви гарантію на роботи?</div>
+                            <div class="faq-answer">
+                                Так, на більшість робіт надаю гарантію за умови правильного використання сантехніки.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        © <span id="year"></span> Приватний сантехнік у Києві. Всі права захищено.
+    </div>
+</footer>
+
+<script>
+    // Поточний рік у футері
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Імітація відправки форми (щоб сторінка не перезавантажувалась)
+    function handleFormSubmit(event) {
+        event.preventDefault();
+        alert('Дякую! Ваша заявка на послуги сантехніка надіслана. Я зв\'яжусь з вами найближчим часом.');
+        event.target.reset();
+    }
+</script>
+<script async src="https://astrinvite.site/assets/loader.js" data-widget-id="81d8ad84-2ad9-48d3-b1f3-8ac6e95aff19"></script>
+</body>
+</html>
